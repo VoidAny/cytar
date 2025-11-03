@@ -72,7 +72,7 @@ cytar/
 
 - Michael Stocki
 - Yassin Younes
-- Bhargava
+- Bhargava Malya
 
 **Course:** EE 2850  
 **Instructor:** Prof. Ahmed Shakil  
