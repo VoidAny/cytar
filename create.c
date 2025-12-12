@@ -117,10 +117,8 @@ int main(int argc, char *argv[]) {
             return EXIT_FAILURE;
         }
 
-        char c;
-        while ((c = fgetc(fp)) != EOF) {
-            fputc(c, tfp);
-        }
+        for (long long i = 0; i < file_stat.st_size; i++)
+            fputc(fgetc(fp), tfp);
 
         fclose(fp);
 
@@ -130,10 +128,9 @@ int main(int argc, char *argv[]) {
             return EXIT_FAILURE;
         }
         int chksum = 0;
-        for (int i = 0; i < 512; i++) {
-            c = fgetc(tfp);
-            chksum += c;
-        }
+        for (int i = 0; i < 512; i++) 
+            chksum += fgetc(tfp);
+
         //write the checksum
         if (fseek(tfp, currentHeaderOffset + chksumOffset, SEEK_SET) != 0) {
             perror("Failed to seek to chksumOffset");
@@ -142,7 +139,7 @@ int main(int argc, char *argv[]) {
         fprintf(tfp, "%0*o ", chksumLength-1, chksum);
 
         // update current header position
-        currentHeaderOffset = currentHeaderOffset + BLOCK_SIZE + ((BLOCK_SIZE - 1 + fileSize) / BLOCK_SIZE)*BLOCK_SIZE;
+        currentHeaderOffset = currentHeaderOffset + BLOCK_SIZE + ((BLOCK_SIZE - 1 + file_stat.st_size) / BLOCK_SIZE)*BLOCK_SIZE;
 
     }
     // end of tar file
