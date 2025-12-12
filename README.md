@@ -25,33 +25,34 @@ This project was designed to help students:
 
 ### Compilation
 Compile the program using `gcc`:
-```bash
-gcc cytar -o cytar.c
-```
+
+***TODO***
 
 ### Basic Commands
 
 #### Create an archive
 ```bash
-./cytar c archive.cytar file1.txt file2.txt file3.c
+cytar cf archive.tar file1.txt file2.txt file3.c
 ```
 Creates `archive.cytar` containing the listed files.
 
 #### List contents of an archive
 ```bash
-./cytar t archive.cytar
+cytar tf archive.tar
 ```
 Displays a list of files stored in the archive.
 
 #### Extract files from an archive
 ```bash
-./cytar x archive.cytar
+cytar xf archive.tar
 ```
 Extracts all files contained in the archive into the current directory.
 
 
 
 ## 🧩 Program Structure
+
+***TODO***
 
 ```
 cytar/
