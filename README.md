@@ -26,25 +26,27 @@ This project was designed to help students:
 ### Compilation
 Compile the program using `gcc`:
 
-***TODO***
+```bash
+gcc cytar.c create.c extract.c list.c -o cytar
+```
 
 ### Basic Commands
 
 #### Create an archive
 ```bash
-cytar cf archive.tar file1.txt file2.txt file3.c
+./cytar cf archive.tar file1.txt file2.txt file3.c
 ```
-Creates `archive.cytar` containing the listed files.
+Creates `archive.tar` containing the listed files.
 
 #### List contents of an archive
 ```bash
-cytar tf archive.tar
+./cytar tf archive.tar
 ```
 Displays a list of files stored in the archive.
 
 #### Extract files from an archive
 ```bash
-cytar xf archive.tar
+./cytar xf archive.tar
 ```
 Extracts all files contained in the archive into the current directory.
 
@@ -52,14 +54,15 @@ Extracts all files contained in the archive into the current directory.
 
 ## 🧩 Program Structure
 
-***TODO***
 
 ```
 cytar/
 │
-├── cytar.c          # Main source code
-├── cytar.h          # Header file (function declarations & structures)
-├── Makefile         # Optional, for easy compilation
+├── cytar.c          # Main program
+├── create.c         # Create tar file fuctionality
+├── list.c           # List tar file fuctionality
+├── extract.c        # Extract tar file fuctionality
+├── cytar.h          # Header file (contains cross file functions)
 └── README.md        # Project documentation
 ```
 
@@ -67,7 +70,10 @@ cytar/
 - **Structures:** store file metadata (name, size, etc.)
 - **Functions:** handle archiving, extracting, and listing
 
-
+## 🔨 Improvements/TODO
+- [ ] Support for non-regular file types
+- [ ] Write metadata to files when extracting an archive
+- [ ] Store user name and group name when creating archives
 
 ## 🧑‍💻 Team Members
 
@@ -78,6 +84,8 @@ cytar/
 **Course:** EE 2850  
 **Instructor:** Prof. Ahmed Shakil  
 **Semester:** Fall 2025
+
+[Proposal Document](https://iastate.box.com/s/v37qfc9w0dheqs1e6vgwtn0h6sjqc8sd)
 
 ### References
 - https://pubs.opengroup.org/onlinepubs/9699919799/utilities/pax.html#tag_20_92_13_06
