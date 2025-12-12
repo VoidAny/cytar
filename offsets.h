@@ -4,37 +4,37 @@
  * Lenghts and offsets are in Octets
  * See: https://pubs.opengroup.org/onlinepubs/9699919799/utilities/pax.html#tag_20_92_13_06 */
 
-const int nameOffset = 0;
-const int nameLength = 100;
-const int modeOffset = 100;
-const int modeLength = 8;
-const int uidOffset = 108;
-const int uidLength = 8;
-const int gidOffset = 116;
-const int gidLength = 8;
-const int sizeOffset = 124;
-const int sizeLength = 12;
-const int mtimeOffset = 136;
-const int mtimeLength = 12;
-const int chksumOffset = 148;
-const int chksumLength = 8;
-const int typeflagOffset = 156;
-const int typeflagLength = 1;
-const int linknameOffset = 157;
-const int linknameLength = 100;
-const int magicOffset = 257;
-const int magicLength = 6;
-const int versionOffset = 263;
-const int versionLength = 2;
-const int unameOffset = 265;
-const int unameLength = 32;
-const int gnameOffset = 297;
-const int gnameLength = 32;
-const int devmajorOffset = 329;
-const int devmajorLength = 8;
-const int devminorOffset = 337;
-const int devminorLength = 8;
-const int prefixOffset = 345;
-const int prefixLength = 155;
+#define nameOffset 0
+#define nameLength 100
+#define modeOffset 100
+#define modeLength 8
+#define uidOffset 108
+#define uidLength 8
+#define gidOffset 116
+#define gidLength 8
+#define sizeOffset 124
+#define sizeLength 12
+#define mtimeOffset 136
+#define mtimeLength 12
+#define chksumOffset 148
+#define chksumLength 8
+#define typeflagOffset 156
+#define typeflagLength 1
+#define linknameOffset 157
+#define linknameLength 100
+#define magicOffset 257
+#define magicLength 6
+#define versionOffset 263
+#define versionLength 2
+#define unameOffset 265
+#define unameLength 32
+#define gnameOffset 297
+#define gnameLength 32
+#define devmajorOffset 329
+#define devmajorLength 8
+#define devminorOffset 337
+#define devminorLength 8
+#define prefixOffset 345
+#define prefixLength 155
 
-const int BLOCK_SIZE = 512;
+#define BLOCK_SIZE 512
