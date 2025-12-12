@@ -2,30 +2,24 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <time.h>
-#include <stdint.h>
 #include "offsets.h"
 
 
-int main(int argc, char *argv[]) {
+int create(char* tarFilePath, char* files[], int numFiles) {
     struct stat file_stat;
-
-    if (argc < 2) {
-        puts("requires at least one input file\n");
-        return EXIT_FAILURE;
-    }
 
     // Offset of header block of current file being written, in bytes
     long long currentHeaderOffset = 0; 
 
     // Make tar file based on input
-    FILE* tfp = fopen("out.tar", "w+");
+    FILE* tfp = fopen(tarFilePath, "w+");
     if (tfp == NULL) {
         perror("Failed to open out.tar file");
         return EXIT_FAILURE;
     }
 
-    for (int argnumber = 1; argnumber < argc; argnumber++) {
-        if (stat(argv[argnumber], &file_stat) != 0) {
+    for (int currentIndex = 0; currentIndex < numFiles; currentIndex++) {
+        if (stat(files[currentIndex], &file_stat) != 0) {
             perror("Error getting file stats");
             return EXIT_FAILURE;
         }
@@ -35,7 +29,7 @@ int main(int argc, char *argv[]) {
             perror("Failed to seek to nameOffset");
             return EXIT_FAILURE;
         }
-        fputs(argv[argnumber], tfp);
+        fputs(files[currentIndex], tfp);
 
         // Mode
         if (fseek(tfp, currentHeaderOffset + modeOffset, SEEK_SET) != 0) {
@@ -111,7 +105,7 @@ int main(int argc, char *argv[]) {
             perror("Failed to seek to end of header block");
             return EXIT_FAILURE;
         }
-        FILE* fp = fopen(argv[argnumber], "r");
+        FILE* fp = fopen(files[currentIndex], "r");
         if (fp == NULL) {
             perror("Failed to open source file for reading");
             return EXIT_FAILURE;

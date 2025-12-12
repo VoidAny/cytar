@@ -3,9 +3,7 @@
 #include "offsets.h"
 #include <sys/stat.h>
 
-#define tarFileName argv[1]
-
-int main(int argc, char* argv[]) {
+int extract(char* tarFileName) {
     FILE* tfp = fopen(tarFileName, "r");
 
     if (tfp == NULL) {
@@ -78,4 +76,5 @@ int main(int argc, char* argv[]) {
 
     fclose(tfp);
 
+    return EXIT_SUCCESS;
 }
