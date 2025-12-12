@@ -78,4 +78,9 @@ cytar/
 **Instructor:** Prof. Ahmed Shakil  
 **Semester:** Fall 2025
 
+### References
+- https://pubs.opengroup.org/onlinepubs/9699919799/utilities/pax.html#tag_20_92_13_06
+- https://www.libarchive.org/
+- https://www.gnu.org/software/tar/
+
 ---
